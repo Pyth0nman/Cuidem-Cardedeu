@@ -1,0 +1,65 @@
+[
+ {
+  "seccio": "manteniment",
+  "ubicacio": "Parc dels daus (parc infantil)",
+  "descripcio": "Falta de tornilleria (forats buits en elements de joc), plàstics trencats, cargols exposats sense coberta protectora i fusta agrietada amb xapa metàl·lica solta. Risc directe per a la seguretat infantil.",
+  "data": "30/12/2026",
+  "falta": [],
+  "fotos": [
+   "parc1.jpg",
+   "parc2.jpg",
+   "parc3.jpg"
+  ],
+  "estat": "nova"
+ },
+ {
+  "seccio": "millores",
+  "ubicacio": "Parc dels daus (parc infantil)",
+  "descripcio": "Instal·lació d'ombreig sobre l'àrea de joc; els dies de més calor, infants i famílies no poden gaudir-ne per l'exposició al sol.",
+  "data": "30/12/2026",
+  "falta": [],
+  "fotos": [
+   "ombra.jpg"
+  ],
+  "estat": "nova"
+ },
+ {
+  "seccio": "per_confirmar",
+  "ubicacio": "Jardins Lola Anglada",
+  "descripcio": "Estat general molt deficient, segons aportacions de diferents veïns del grup.",
+  "data": "des. 2026",
+  "falta": [
+   "fotografia",
+   "ubicacio",
+   "estat"
+  ],
+  "fotos": [],
+  "estat": "nova"
+ },
+ {
+  "seccio": "per_confirmar",
+  "ubicacio": "Parc infantil de la zona de Mercadona",
+  "descripcio": "Estat molt deficient segons veïns del grup.",
+  "data": "des. 2026",
+  "falta": [
+   "fotografia",
+   "ubicacio",
+   "estat"
+  ],
+  "fotos": [],
+  "estat": "nova"
+ },
+ {
+  "seccio": "per_confirmar",
+  "ubicacio": "Entorn del carrer de les Acàcies",
+  "descripcio": "Indrets en estat lamentable; un veí va fotografiar-los fa temps perquè li semblaven perillosos.",
+  "data": "des. 2026",
+  "falta": [
+   "fotografia",
+   "ubicacio",
+   "estat"
+  ],
+  "fotos": [],
+  "estat": "nova"
+ }
+]

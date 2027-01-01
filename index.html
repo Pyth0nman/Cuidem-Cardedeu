@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuidem Cardedeu 💚 — estat del poble</title>
+<style>
+@font-face{font-family:PF;src:url(fonts/Playfair.ttf);font-weight:400}
+@font-face{font-family:PF;src:url(fonts/PlayfairB.ttf);font-weight:700}
+@font-face{font-family:PFI;src:url(fonts/PlayfairBI.ttf);font-style:italic}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#262019;font-family:Helvetica,Arial,sans-serif}
+header{background:#1f3d5c;color:#f5f1e8;padding:18px 28px;display:flex;
+ justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-family:PF,serif;font-weight:700;font-size:24px;margin:0}
+header .d{font-size:11px;opacity:.9}
+header img{height:72px;border-radius:4px;background:#fff;padding:4px}
+main{max-width:980px;margin:0 auto;padding:26px 20px 60px}
+.kpi{display:flex;gap:2px;margin:4px 0 30px;border-top:2px solid #c9a227;border-bottom:1px solid #d9d1c2}
+.kpi div{flex:1;padding:14px 16px}
+.kpi b{font-family:PF,serif;font-size:34px;font-weight:700;display:block;line-height:1.1}
+.kpi span{font-size:10px;letter-spacing:1px;color:#6e675c}
+.filtres{margin:0 0 22px;font-size:12px;color:#6e675c}
+.filtres button{background:none;border:1px solid #d9d1c2;border-bottom:2px solid #262019;
+ padding:6px 14px;margin-right:8px;cursor:pointer;font-size:11px;letter-spacing:1px;color:#6e675c}
+.filtres button.on{color:#262019;border-color:#262019;background:#fffdf7}
+section{margin-bottom:38px}
+.sh{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid #262019;padding-bottom:6px;margin-bottom:4px}
+.sh .n{font-family:PF,serif;font-weight:700;font-size:26px}
+.sh h2{font-family:PF,serif;font-weight:700;font-size:19px;margin:0}
+.card{background:#fffdf7;border:1px solid #e3dccd;margin-top:12px;padding:12px 16px;
+ display:flex;gap:14px;align-items:flex-start}
+.card .txt{flex:1}
+.card .u{font-weight:bold;font-size:13px}
+.card .ds{font-size:13px;margin-top:3px;line-height:1.45}
+.card .meta{font-size:10px;color:#6e675c;margin-top:6px;letter-spacing:.5px}
+.card img{width:150px;border:1px solid #e3dccd;margin-top:6px;margin-right:6px}
+.badge{display:inline-block;font-size:9px;letter-spacing:1px;padding:2px 7px;border:1px solid;
+ margin-left:8px;vertical-align:1px}
+.b-nova{color:#b3362a;border-color:#b3362a}
+.b-resolta{color:#2e6b34;border-color:#2e6b34}
+.empty{font-size:12px;color:#6e675c;font-style:italic;margin-top:10px}
+.intro{font-family:PFI,serif;font-size:14px;color:#262019;margin:14px 0 18px}
+footer{max-width:980px;margin:0 auto;padding:0 20px 40px;font-size:10px;color:#6e675c;
+ letter-spacing:.5px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Cuidem Cardedeu 💚<span style="font-size:12px;letter-spacing:1px;font-family:Helvetica"></span></h1>
+ <div class="d">grup veïnal · registre obert de l'estat del poble</div>
+ <img src="logo.jpg" alt="Cuidem Cardedeu">
+</header>
+<main>
+ <div class="intro">Llistem la neteja, el manteniment i els arranjaments que el poble necessita.
+ Cada mes es presenta el registre a l'ajuntament. Si veus un problema, escriu-ho al grup de
+ WhatsApp amb foto i ubicació.</div>
+ <div class="kpi" id="kpi"></div>
+ <div class="filtres" id="filtres">
+  <button data-f="tots" class="on">TOTES</button>
+  <button data-f="nova">NOVES</button>
+  <button data-f="resolta">RESOLTES</button>
+ </div>
+ <div id="llista"></div>
+</main>
+<footer>CUIDEM CARDEDEU — INFORME MENSUAL PER AL PLE · Dades publicades al GitHub
+ (github.com/Pyth0nman/Cuidem-Cardedeu)</footer>
+<script>
+const NOMS = [["manteniment","Manteniment","#b3362a","02"],
+              ["millores","Millores","#1d5c9e","03"],
+              ["per_confirmar","Per confirmar","#a8871f","05"],
+              ["resoltes","Resoltes 💚","#2e6b34","04"]];
+let FILTRE = "tots", DADES = [];
+function kpi(d){
+  const f = d.reduce((a,e)=>a+(e.fotos||[]).length,0);
+  const r = d.filter(e=>e.estat==="resolta").length;
+  document.getElementById("kpi").innerHTML =
+   `<div><b style="color:#1d5c9e">${d.length}</b><span>INCIDÈNCIES REGISTRAT</span></div>`+
+   `<div><b style="color:#a8871f">${f}</b><span>FOTOS</span></div>`+
+   `<div><b style="color:#2e6b34">${r}</b><span>RESOLTES</span></div>`;
+}
+function render(){
+  const d = FILTRE==="tots" ? DADES : DADES.filter(e=>(e.estat||"nova")===FILTRE);
+  kpi(d);
+  const out = {};
+  d.forEach(e=>{const s=(e.seccio||"per_confirmar") + ((e.estat||"nova")==="resolta"?"-sol":"");
+    (out[s]=out[s]||[]).push(e);});
+  let html = "";
+  NOMS.forEach(([id,nom,col,num])=>{
+    const arr = out[id] || [];
+    const b = arr.map(e=>{
+      const badge = `<span class="badge b-${e.estat||"nova"}">${(e.estat||"nova").toUpperCase()}</span>`;
+      const imgs = (e.fotos||[]).map(f=>`<img src="fotos/${f}">`).join("");
+      const EI = {fotografia:"fotografia",ubicacio:"ubicació exacta",estat:"estat actual"};
+      const falta = (e.falta||[]).map(x=>EI[x]||x).join(" · ") + ((e.falta||[]).length?" · ":"");
+      const uf = (e.seccio==="per_confirmar" && !falta) ? "Pendent de confirmar" : falta;
+      return `<div class="card"><div class="txt">
+        <div class="u">${e.ubicacio||""}${badge}</div>
+        <div class="ds">${e.descripcio||""}</div>
+        <div class="meta">${uf}&nbsp;·&nbsp; ${e.data||""}${imgs}</div></div></div>`;
+    }).join("") || `<div class="empty">— res per aquí</div>`;
+    html += `<section><div class="sh"><div class="n" style="color:${col}">${num}</div><h2>${nom}</h2></div>${b}</section>`;
+  });
+  document.getElementById("llista").innerHTML = html;
+}
+document.getElementById("filtres").onclick = ev=>{
+  if(ev.target.dataset.f){FILTRE=ev.target.dataset.f;
+    document.querySelectorAll("#filtres button").forEach(b=>b.classList.toggle("on",b===ev.target));
+    render();}
+};
+fetch("incidencies.json").then(r=>r.json()).then(d=>{DADES=d;render();});
+</script>
+</body>
+</html>
