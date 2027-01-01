@@ -70,5 +70,16 @@
   ],
   "prioritat": "alta",
   "publicada": true
+ },
+ {
+  "seccio": "manteniment",
+  "ubicacio": "Carrer Salvador Espriu · davant l'escola bressol La Granada",
+  "descripcio": "Vidres trencats a la calçada, just davant l'escola bressol La Granada. Normalment la màquina de neteja viària no passa per aquest carrer, així que poden quedar-hi molt temps.",
+  "data": "01/01/2027",
+  "falta": [],
+  "fotos": [
+   "espriu1.jpg"
+  ],
+  "publicada": true
  }
 ]
