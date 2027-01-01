@@ -56,6 +56,7 @@ main{max-width:1060px;margin:0 auto;padding:10px 20px 70px}
 .row .l{display:flex;flex-direction:column;gap:2px;padding-top:2px}
 .row .cod{font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;text-shadow:0 2px 10px rgba(10,16,40,.4)}
 .row .tg{font-size:9px;letter-spacing:1.3px;color:rgba(255,255,255,.75)}
+.badge{font-size:9px;letter-spacing:1px;padding:2px 8px;border-radius:999px;background:rgba(192,53,48,.85);color:#fff;font-weight:600;vertical-align:2px;margin-left:8px}
 .row .t{font-weight:700;font-size:15px;color:#fff;text-shadow:0 2px 12px rgba(10,16,40,.35)}
 .row .ds{font-size:12.5px;color:rgba(244,246,255,.92);line-height:1.45;margin-top:4px;
  max-height:2.8em;overflow:hidden}
@@ -194,7 +195,7 @@ function render(){
     var pref={manteniment:"MA",millores:"MI",per_confirmar:"PC"}[sec]||"PC";
     conts[sec]=(conts[sec]||0)+1;
     var cod=pref+"-"+(conts[sec] < 10 ? "0"+conts[sec] : conts[sec]);
-    var st=esResolta(e)?"RESOLTA":(sec==="per_confirmar"?"PENDENT":"NOVA");
+    var badge=(e.prioritat==="alta"&&!esResolta(e))?'<span class="badge b-urg">PRIORITÀRIA</span>':'';    var st=esResolta(e)?"RESOLTA":(sec==="per_confirmar"?"PENDENT":"NOVA");
     var stc=esResolta(e)?"est res":(sec==="per_confirmar"?"est pend":"est nova");
     var fl=(e.falta||[]).map(function(x){
       return {fotografia:"fotografia",ubicacio:"ubicació exacta",estat:"estat actual"}[x]||x;
