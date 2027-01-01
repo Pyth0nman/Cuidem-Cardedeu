@@ -81,5 +81,17 @@
    "espriu1.jpg"
   ],
   "publicada": true
+ },
+ {
+  "seccio": "manteniment",
+  "ubicacio": "Rambla Ernest Lluch, núm. 9 (aprox.)",
+  "descripcio": "Plàtan mort fa més de 2 anys. Demanem treure'l: és un perill públic —si qualcú hi cau sobre el tronc o s'hi entrebanca, es pot fer mal.",
+  "data": "01/01/2027",
+  "falta": [],
+  "fotos": [
+   "lluch1.jpg"
+  ],
+  "prioritat": "alta",
+  "publicada": true
  }
 ]
