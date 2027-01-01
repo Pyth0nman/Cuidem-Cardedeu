@@ -3,112 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuidem Cardedeu 💚 — estat del poble</title>
+<title>Cuidem Cardedeu · base de dades d'incidències</title>
 <style>
-@font-face{font-family:PF;src:url(fonts/Playfair.ttf);font-weight:400}
-@font-face{font-family:PF;src:url(fonts/PlayfairB.ttf);font-weight:700}
-@font-face{font-family:PFI;src:url(fonts/PlayfairBI.ttf);font-style:italic}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f1e8;color:#262019;font-family:Helvetica,Arial,sans-serif}
-header{background:#1f3d5c;color:#f5f1e8;padding:18px 28px;display:flex;
- justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-header h1{font-family:PF,serif;font-weight:700;font-size:24px;margin:0}
-header .d{font-size:11px;opacity:.9}
-header img{height:72px;border-radius:4px;background:#fff;padding:4px}
-main{max-width:980px;margin:0 auto;padding:26px 20px 60px}
-.kpi{display:flex;gap:2px;margin:4px 0 30px;border-top:2px solid #c9a227;border-bottom:1px solid #d9d1c2}
-.kpi div{flex:1;padding:14px 16px}
-.kpi b{font-family:PF,serif;font-size:34px;font-weight:700;display:block;line-height:1.1}
-.kpi span{font-size:10px;letter-spacing:1px;color:#6e675c}
-.filtres{margin:0 0 22px;font-size:12px;color:#6e675c}
-.filtres button{background:none;border:1px solid #d9d1c2;border-bottom:2px solid #262019;
- padding:6px 14px;margin-right:8px;cursor:pointer;font-size:11px;letter-spacing:1px;color:#6e675c}
-.filtres button.on{color:#262019;border-color:#262019;background:#fffdf7}
-section{margin-bottom:38px}
-.sh{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid #262019;padding-bottom:6px;margin-bottom:4px}
-.sh .n{font-family:PF,serif;font-weight:700;font-size:26px}
-.sh h2{font-family:PF,serif;font-weight:700;font-size:19px;margin:0}
-.card{background:#fffdf7;border:1px solid #e3dccd;margin-top:12px;padding:12px 16px;
- display:flex;gap:14px;align-items:flex-start}
-.card .txt{flex:1}
-.card .u{font-weight:bold;font-size:13px}
-.card .ds{font-size:13px;margin-top:3px;line-height:1.45}
-.card .meta{font-size:10px;color:#6e675c;margin-top:6px;letter-spacing:.5px}
-.card img{width:150px;border:1px solid #e3dccd;margin-top:6px;margin-right:6px}
-.badge{display:inline-block;font-size:9px;letter-spacing:1px;padding:2px 7px;border:1px solid;
- margin-left:8px;vertical-align:1px}
-.b-nova{color:#b3362a;border-color:#b3362a}
-.b-resolta{color:#2e6b34;border-color:#2e6b34}
-.empty{font-size:12px;color:#6e675c;font-style:italic;margin-top:10px}
-.intro{font-family:PFI,serif;font-size:14px;color:#262019;margin:14px 0 18px}
-footer{max-width:980px;margin:0 auto;padding:0 20px 40px;font-size:10px;color:#6e675c;
- letter-spacing:.5px}
+body{margin:0;background:#fbfbfa;color:#1b2430;font-family:Helvetica,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{max-width:1080px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:baseline;
+ flex-wrap:wrap;gap:14px}
+.logo{font-weight:700;font-size:15px;letter-spacing:1.5px}
+.logo .v{color:#6e7684;font-weight:400;letter-spacing:0;font-size:12px;margin-left:8px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:none;cursor:pointer;font:inherit;font-size:12.5px;
+ color:#6e7684;padding:6px 9px}
+nav button .n{font-size:10px;vertical-align:super;color:#9aa1ab;margin-left:2px}
+nav button.on{color:#1b2430;border-bottom:2px solid #1d5c9e}
+nav button.on .n{color:#1d5c9e}
+#lucky{margin-left:auto;font-size:12px;color:#1d5c9e;border:0;background:none;cursor:pointer}
+#lucky:hover{text-decoration:underline}
+.hero{max-width:1080px;margin:6px auto 0;padding:0 20px;display:flex;justify-content:space-between;
+ align-items:flex-start;gap:20px}
+.hero h2{font-family:"Helvetica Neue",Helvetica,sans-serif;font-weight:700;margin:10px 0 6px;
+ font-size:34px;line-height:1.1;letter-spacing:-0.5px}
+.hero p{margin:0;font-size:13px;color:#6e7684;max-width:640px;line-height:1.5}
+.rings{flex:0 0 190px}
+.searchrow{max-width:1080px;margin:20px auto 0;padding:0 20px}
+.searchrow input{width:100%;padding:10px 2px;font:inherit;font-size:14px;color:#1b2430;
+ background:none;border:none;border-bottom:1.5px solid #d9dde3;outline:none}
+.searchrow input:focus{border-color:#1d5c9e}
+.searchrow input::placeholder{color:#9aa1ab}
+#llista{max-width:1080px;margin:14px auto 60px;padding:0 20px}
+.row{display:grid;grid-template-columns:92px 1fr 130px;gap:16px;padding:13px 4px;
+ border-bottom:1px solid #e9e9e5;cursor:pointer}
+.row:hover{background:#f1f3f7}
+.row.open{background:#fff}
+.l{display:flex;flex-direction:column;gap:3px;padding-top:2px}
+.id{font-size:11px;color:#1d5c9e;font-weight:600}
+.tag{font-size:9px;letter-spacing:1.2px;color:#6e7684}
+.t{font-weight:700;font-size:14.5px;line-height:1.25}
+.badge{font-size:8.5px;letter-spacing:1px;padding:1px 6px;border:1px solid;
+ border-radius:2px;vertical-align:2px;margin-left:6px;font-weight:400}
+.b-urg{color:#b3362a;border-color:#b3362a}
+.ds{font-size:12.5px;color:#4d555f;line-height:1.45;margin-top:3px;
+ max-height:2.9em;overflow:hidden}
+.row.open .ds{max-height:none}
+.fotos{display:none;gap:8px;margin-top:10px}
+.row.open .fotos{display:flex;flex-wrap:wrap}
+.fotos img{height:110px;border-radius:3px;border:1px solid #e3e5ea}
+.m{font-size:10.5px;color:#9aa1ab;margin-top:4px;letter-spacing:.3px}
+.est{font-size:9px;letter-spacing:1px;justify-self:end;padding:2px 8px;border-radius:2px;
+ border:1px solid;white-space:nowrap}
+.s-nova{color:#1d5c9e;border-color:#7fb3de}
+.s-pend{color:#8a6d1f;border-color:#d3c07a}
+.s-resolta{color:#2e6b34;background:#e4efe4;border-color:#2e6b34;font-weight:600}
+.flash{animation:f .9s}
+@keyframes f{0%{background:#fff3b0}100%{background:#fff}}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 46px;font-size:10px;color:#9aa1ab;
+ letter-spacing:.4px}
+@media(max-width:640px){
+ .row{grid-template-columns:60px 1fr}
+ .r{grid-column:2;justify-self:start;padding-top:6px}
+ .rings{display:none}
+ .hero h2{font-size:24px}
+}
 </style>
 </head>
 <body>
 <header>
- <h1>Cuidem Cardedeu 💚<span style="font-size:12px;letter-spacing:1px;font-family:Helvetica"></span></h1>
- <div class="d">grup veïnal · registre obert de l'estat del poble</div>
- <img src="logo.jpg" alt="Cuidem Cardedeu">
+ <a class="logo">CUIDEM CARDEDEU <span class="v">· informe ple · 💚</span></a>
+ <nav id="tabs"></nav>
+ <a href="#" id="lucky">vaig a tenir sort →</a>
 </header>
-<main>
- <div class="intro">Llistem la neteja, el manteniment i els arranjaments que el poble necessita.
- Cada mes es presenta el registre a l'ajuntament. Si veus un problema, escriu-ho al grup de
- WhatsApp amb foto i ubicació.</div>
- <div class="kpi" id="kpi"></div>
- <div class="filtres" id="filtres">
-  <button data-f="tots" class="on">TOTES</button>
-  <button data-f="nova">NOVES</button>
-  <button data-f="resolta">RESOLTES</button>
+<div class="hero">
+ <div>
+  <h2>Incidències, arranjaments i resoltes de Cardedeu</h2>
+  <p>Registre veïnal, sense filtre polític. Reporta la teva amb el grup de WhatsApp
+  (amb foto i carrer) i quedarà aquí: nova → resolta. Cada mes, al ple municipal
+  amb totes les proves. La secció verda és la nota de l'ajuntament.</p>
  </div>
- <div id="llista"></div>
-</main>
-<footer>CUIDEM CARDEDEU — INFORME MENSUAL PER AL PLE · Dades publicades al GitHub
- (github.com/Pyth0nman/Cuidem-Cardedeu)</footer>
+ <svg class="rings" viewBox="0 0 200 200" fill="none">
+  <circle cx="100" cy="100" r="92" stroke="#1d5c9e" stroke-width="1" opacity=".55"/>
+  <circle cx="97" cy="98" r="76" stroke="#b3362a" stroke-width="1" opacity=".45"/>
+  <circle cx="104" cy="102" r="60" stroke="#c9a227" stroke-width="1" opacity=".5"/>
+  <circle cx="100" cy="98" r="46" stroke="#1d5c9e" stroke-width="1" opacity=".35"/>
+  <circle cx="99" cy="103" r="32" stroke="#b3362a" stroke-width="1" opacity=".3"/>
+  <circle cx="102" cy="99" r="19" stroke="#c9a227" stroke-width="1" opacity=".35"/>
+  <circle cx="100" cy="100" r="7" fill="#1d5c9e" opacity=".8"/>
+ </svg>
+</div>
+<div class="searchrow"><input id="q" placeholder="»  cerca carrer, parc, paraula o núm. CD…"></div>
+<div id="llista"></div>
+<footer>CUIDEM CARDEDEU 💚 · registre veïnal · l'informe mensual amb proves es presenta al ple
+ · fonts al GitHub (github.com/Pyth0nman/Cuidem-Cardedeu) · web comunitària, sense ànim polític</footer>
 <script>
-const NOMS = [["manteniment","Manteniment","#b3362a","02"],
-              ["millores","Millores","#1d5c9e","03"],
-              ["per_confirmar","Per confirmar","#a8871f","05"],
-              ["resoltes","Resoltes 💚","#2e6b34","04"]];
-let FILTRE = "tots", DADES = [];
-function kpi(d){
-  const f = d.reduce((a,e)=>a+(e.fotos||[]).length,0);
-  const r = d.filter(e=>e.estat==="resolta").length;
-  document.getElementById("kpi").innerHTML =
-   `<div><b style="color:#1d5c9e">${d.length}</b><span>INCIDÈNCIES REGISTRAT</span></div>`+
-   `<div><b style="color:#a8871f">${f}</b><span>FOTOS</span></div>`+
-   `<div><b style="color:#2e6b34">${r}</b><span>RESOLTES</span></div>`;
+var SECS=[["manteniment","MANTENIMENT","#b3362a","02"],
+          ["millores","MILLORES","#1d5c9e","03"],
+          ["per_confirmar","PER CONFIRMAR","#8a6d1f","05"]];
+var FILTRE="tots", Q="", D=[];
+
+function estat(e){return e.estat||"nova";}
+function esc(s){var t=s||"";return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function esResolta(e){return estat(e)==="resolta";}
+
+function counts(){
+  var c={tots:D.length,resoltes:0};
+  D.forEach(function(e){if(esResolta(e))c.resoltes++;});
+  return c;
+}
+function renderTabs(){
+  var c=counts(), h="";
+  var s={manteniment:0,millores:0,per_confirmar:0};
+  D.forEach(function(e){if(!esResolta(e))s[e.seccio]=(s[e.seccio]||0)+1;});
+  h+='<button data-f="tots" class="'+(FILTRE==="tots"?"on":"")+'">TOTES<span class="n">'+c.tots+'</span></button>';
+  SECS.forEach(function(a){
+    h+='<button data-f="'+a[0]+'" class="'+(FILTRE===a[0]?"on":"")+'">'+a[1]
+      +'<span class="n">'+(s[a[0]]||0)+'</span></button>';
+  });
+  h+='<button data-f="resoltes" class="'+(FILTRE==="resoltes"?"on":"")+'">RESOLTES<span class="n">'+c.resoltes+'</span></button>';
+  document.getElementById("tabs").innerHTML=h;
+}
+function passa(e){
+  if(FILTRE==="resoltes")return esResolta(e);
+  if(FILTRE==="tots")return true;
+  return (!esResolta(e)&&e.seccio===FILTRE);
+}
+function matchQ(e){
+  if(!Q)return true;
+  var t=(e.ubicacio||"")+" "+(e.descripcio||"")+" "+(e.data||"");
+  return t.toLowerCase().indexOf(Q)>=0;
 }
 function render(){
-  const d = FILTRE==="tots" ? DADES : DADES.filter(e=>(e.estat||"nova")===FILTRE);
-  kpi(d);
-  const out = {};
-  d.forEach(e=>{const s=(e.seccio||"per_confirmar") + ((e.estat||"nova")==="resolta"?"-sol":"");
-    (out[s]=out[s]||[]).push(e);});
-  let html = "";
-  NOMS.forEach(([id,nom,col,num])=>{
-    const arr = out[id] || [];
-    const b = arr.map(e=>{
-      const badge = `<span class="badge b-${e.estat||"nova"}">${(e.estat||"nova").toUpperCase()}</span>`;
-      const imgs = (e.fotos||[]).map(f=>`<img src="fotos/${f}">`).join("");
-      const EI = {fotografia:"fotografia",ubicacio:"ubicació exacta",estat:"estat actual"};
-      const falta = (e.falta||[]).map(x=>EI[x]||x).join(" · ") + ((e.falta||[]).length?" · ":"");
-      const uf = (e.seccio==="per_confirmar" && !falta) ? "Pendent de confirmar" : falta;
-      return `<div class="card"><div class="txt">
-        <div class="u">${e.ubicacio||""}${badge}</div>
-        <div class="ds">${e.descripcio||""}</div>
-        <div class="meta">${uf}&nbsp;·&nbsp; ${e.data||""}${imgs}</div></div></div>`;
-    }).join("") || `<div class="empty">— res per aquí</div>`;
-    html += `<section><div class="sh"><div class="n" style="color:${col}">${num}</div><h2>${nom}</h2></div>${b}</section>`;
+  renderTabs();
+  var rows=D.filter(function(e){return passa(e)&&matchQ(e);});
+  rows.sort(function(a,b){return (esResolta(a)?1:0)-(esResolta(b)?1:0);});
+  var h="", pad=function(n){return ("000"+n).slice(-3);};
+  rows.forEach(function(e){
+    var i=e._i, sec=esc(e.seccio||"per_confirmar"), col="", sc="";
+    SECS.forEach(function(a){if(a[0]===sec){col=a[2];sc=a[1];}});
+    var st=esResolta(e)?"RESOLTA":(e.seccio==="per_confirmar"?"PER CONFIRMAR":"NOVA");
+    var cls=esResolta(e)?"s-resolta":(e.seccio==="per_confirmar"?"s-pend":"s-nova");
+    var fl=(e.falta||[]).map(function(x){
+      return {fotografia:"fotografia",ubicacio:"ubicació exacta",estat:"estat actual"}[x]||x;
+    }).join(" · ");
+    var meta=[];
+    if(e.seccio==="per_confirmar")meta.push("falta: "+(fl||"fotografia · ubicació · estat"));
+    meta.push(esc(e.data||""));
+    var nf=(e.fotos||[]).length;
+    if(nf)meta.push("fotos: "+nf);
+    var imgs=(e.fotos||[]).map(function(f){return '<img src="fotos/'+f+'">';}).join("");
+    h+='<div class="row" id="CD'+pad(i+1)+'" onclick="toggle(this)">'
+      +'<div class="l"><span class="id">CD-'+pad(i+1)+'</span>'
+      +(sc&&!esResolta(e)?'<span class="tag" style="color:'+col+'">'+sc+'</span>':'')
+      +'</div>'
+      +'<div class="c"><div class="t">'+esc(e.ubicacio)+'</div>'
+      +'<div class="ds">'+esc(e.descripcio)+'</div>'
+      +'<div class="fotos">'+imgs+'</div>'
+      +'<div class="m">'+meta.join(" &nbsp;·&nbsp; ")+'</div></div>'
+      +'<div class="r"><span class="est '+cls+'">'+st+'</span></div>'
+      +'</div>';
   });
-  document.getElementById("llista").innerHTML = html;
+  document.getElementById("llista").innerHTML=
+    h||'<div class="empty">— res per aquí amb aquest filtre</div>';
 }
-document.getElementById("filtres").onclick = ev=>{
-  if(ev.target.dataset.f){FILTRE=ev.target.dataset.f;
-    document.querySelectorAll("#filtres button").forEach(b=>b.classList.toggle("on",b===ev.target));
-    render();}
+function toggle(rowEl){rowEl.classList.toggle("open");}
+
+document.getElementById("tabs").onclick=function(ev){
+  var b=ev.target.closest("button");
+  if(b&&b.dataset.f){FILTRE=b.dataset.f;render();}
 };
-fetch("incidencies.json").then(r=>r.json()).then(d=>{DADES=d;render();});
+document.getElementById("q").oninput=function(ev){Q=ev.target.value.toLowerCase();render();};
+document.getElementById("lucky").onclick=function(ev){
+  ev.preventDefault();
+  var c=D.filter(function(e){return !esResolta(e);});
+  if(!c.length)return;
+  var i=D.indexOf(c[Math.floor(Math.random()*c.length)]);
+  var el=document.getElementById("CD"+("000"+(i+1)).slice(-3));
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("open");el.classList.add("flash");
+  setTimeout(function(){el.classList.remove("flash");},1100);
+};
+fetch("incidencies.json").then(function(r){return r.json();}).then(function(d){
+  D=d;
+  D.forEach(function(e,i){e._i=i;});
+  render();
+});
 </script>
 </body>
 </html>
