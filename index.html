@@ -3,206 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuidem Cardedeu · base de dades d'incidències</title>
-<link rel='stylesheet' href='https://unpkg.com/open-props@1.7.10/open-props.min.css'>
+<title>Cuidem Cardedeu 💚</title>
+<link rel="stylesheet" href="https://unpkg.com/open-props@1.7.10/open-props.min.css">
 <style>
+:root{--azur:#1d5c9e;--gules:#c03530;--or:#e0b530;--verda:#2e6b34;
+ --ease:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-:root{--c-ink:#1b2430;--c-azur:#1d5c9e;--c-gules:#b3362a;--c-or:#c9a227}--ease-soft:cubic-bezier(.2,0,0,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);}
-body{margin:0;background:#fbfbfa;color:#1b2430;font-family:Helvetica,Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-header{max-width:1080px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:baseline;
- flex-wrap:wrap;gap:14px}
-.logo{font-weight:700;font-size:15px;letter-spacing:1.5px;background:linear-gradient(90deg,#1b2430,#1d5c9e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo .v{color:#6e7684;font-weight:400;letter-spacing:0;font-size:12px;margin-left:8px}
-nav{display:flex;gap:2px;flex-wrap:wrap}
-nav button{background:none;border:none;cursor:pointer;font:inherit;font-size:12.5px;
- color:#6e7684;padding:6px 9px;transition:color .2s ease}
-nav button .n{font-size:10px;vertical-align:super;color:#9aa1ab;margin-left:2px}
-nav button.on{color:#1b2430;border-bottom:2px solid #1d5c9e;transition:color .2s ease,border-color .2s ease}
-nav button:not(.on):hover{color:#1b2430}
-nav button.on .n{color:#1d5c9e}
-
-
-.hero{max-width:1080px;margin:6px auto 0;padding:0 20px;display:flex;justify-content:space-between;
- align-items:flex-start;gap:20px}
-.hero h2{font-family:"Helvetica Neue",Helvetica,sans-serif;font-weight:700;margin:10px 0 6px;
- font-size:34px;line-height:1.15;letter-spacing:-0.5px;margin-block-end:var(--size-3,16px);background:linear-gradient(100deg,#1d5c9e 0%,#4c74c9 30%,#c9a227 62%,#b3362a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero p{margin:0;font-size:13px;color:#6e7684;max-width:640px;line-height:1.5}
-.escut{flex:0 0 165px;max-width:165px;border-radius:10px;box-shadow:var(--shadow-2);border:6px solid #fff;display:block}
-.searchrow.on{display:block}
-.searchrow{display:none;max-width:1080px;margin:20px auto 0;padding:0 20px}
-.searchrow input{width:100%;padding:10px 2px;font:inherit;font-size:14px;color:#1b2430;
- background:none;border:none;border-bottom:1.5px solid #d9dde3;outline:none;transition:border-color .3s var(--ease-soft,ease),box-shadow .3s ease;border-radius:2px}
-.searchrow input:focus{border-color:#1d5c9e;box-shadow:0 6px 18px -12px rgba(29,92,158,.55)}
-.searchrow input:focus{border-color:#1d5c9e}
-.searchrow input::placeholder{color:#9aa1ab}
-#llista{max-width:1080px;margin:14px auto 60px;padding:0 20px}
-.row{display:grid;grid-template-columns:92px 1fr 130px;gap:16px;padding:13px 4px;
- border-bottom:1px solid #e9e9e5;cursor:pointer;transition:background .2s var(--ease-soft,ease),box-shadow .2s var(--ease-soft, ease),transform .2s var(--ease-soft,ease);animation:slide-up .5s var(--ease-soft,ease) both;animation-delay:calc(var(--i,0)*55ms)}
-@keyframes slide-up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
-.row:hover{background:#f1f3f7;transform:translateY(-1px);box-shadow:var(--shadow-1)}
-.row.open{box-shadow:var(--shadow-2);transform:translateY(-1px)}
-.row.open{background:#fff}
-.l{display:flex;flex-direction:column;gap:3px;padding-top:2px}
-.id{font-size:11px;color:#1d5c9e;font-weight:600}
-.tag{font-size:9px;letter-spacing:1.2px;color:#6e7684}
-.t{font-weight:700;font-size:14.5px;line-height:1.25}
-.badge{font-size:8.5px;letter-spacing:1px;padding:1px 6px;border:1px solid;
- border-radius:2px;vertical-align:2px;margin-left:6px;font-weight:400}
-.b-urg{color:#b3362a;border-color:#b3362a}
-.ds{font-size:12.5px;color:#4d555f;line-height:1.45;margin-top:3px;
- max-height:2.9em;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f4f6ff;font-family:"Segoe UI",Helvetica,Arial,sans-serif;
+ background:#101c3a;
+ background-image:
+  radial-gradient(1200px 700px at 85% -10%, rgba(192,53,48,.55), transparent 60%),
+  radial-gradient(1000px 800px at -10% 20%, rgba(45,110,205,.75), transparent 65%),
+  radial-gradient(900px 600px at 50% 110%, rgba(224,181,48,.28), transparent 60%),
+  radial-gradient(700px 500px at 70% 60%, rgba(160,60,180,.35), transparent 70%);
+ background-attachment:fixed}
+.glass{background:rgba(255,255,255,.13);backdrop-filter:blur(18px) saturate(140%);
+ -webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.35);
+ border-radius:18px;box-shadow:0 18px 50px -22px rgba(10,16,40,.55)}
+header{max-width:1060px;margin:0 auto;padding:20px 20px 8px;display:flex;align-items:center;
+ justify-content:center}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:6px}
+.tabs button{background:rgba(255,255,255,.08);border:none;color:#eef2ff;cursor:pointer;
+ font:inherit;font-size:12.5px;letter-spacing:.6px;padding:9px 18px;border-radius:12px;
+ transition:background .25s var(--ease),transform .2s var(--spring)}
+.tabs button:hover{background:rgba(255,255,255,.2)}
+.tabs button.on{background:#fff;color:#1b2430;font-weight:600;box-shadow:var(--shadow-1)}
+main{max-width:1060px;margin:0 auto;padding:10px 20px 70px}
+.hero{display:flex;align-items:center;gap:26px;padding:26px 6px 18px;flex-wrap:wrap;
+ animation:var(--animation-fade-in,.6s var(--ease) both)}
+.hero img{width:132px;height:132px;border-radius:20px;box-shadow:0 22px 55px -20px rgba(5,10,35,.7);
+ transform:rotate(-3deg);transition:transform .3s var(--spring)}
+.hero img:hover{transform:rotate(0deg) scale(1.04)}
+.hero .tt .h1{font-size:clamp(30px,6vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.5px;
+ color:#fff;text-shadow:0 4px 26px rgba(10,16,40,.45)}
+.hero .tt .sub{font-size:13px;color:rgba(255,255,255,.86);margin-top:8px;max-width:560px;
+ line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+.chips button{cursor:pointer;font:inherit;font-size:11px;letter-spacing:.8px;color:#eef2ff;
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;
+ padding:7px 15px;transition:all .25s var(--spring)}
+.chips button .n{opacity:.75;margin-left:5px}
+.chips button.on{background:#fff;color:#1b2430;border-color:#fff;box-shadow:var(--shadow-2);
+ transform:translateY(-1px)}
+.list .row{display:grid;grid-template-columns:78px 1fr 120px;gap:14px;padding:14px 16px;
+ margin-top:12px;background:rgba(255,255,255,.13);backdrop-filter:blur(18px) saturate(140%);
+ -webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.35);
+ border-radius:16px;cursor:pointer;animation:slide-up .5s var(--ease) both;
+ animation-delay:calc(var(--i)*60ms);transition:box-shadow .25s var(--ease),transform .25s var(--spring)}
+@keyframes slide-up{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.list .row:hover{transform:translateY(-2px);box-shadow:0 26px 60px -24px rgba(5,10,35,.75)}
+.row .l{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.row .cod{font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;text-shadow:0 2px 10px rgba(10,16,40,.4)}
+.row .tg{font-size:9px;letter-spacing:1.3px;color:rgba(255,255,255,.75)}
+.row .t{font-weight:700;font-size:15px;color:#fff;text-shadow:0 2px 12px rgba(10,16,40,.35)}
+.row .ds{font-size:12.5px;color:rgba(244,246,255,.92);line-height:1.45;margin-top:4px;
+ max-height:2.8em;overflow:hidden}
 .row.open .ds{max-height:none}
-.fotos{display:none;gap:10px;margin-top:10px;animation:var(--animation-slide-down,.4s ease)}
-.row.open .fotos{display:flex;flex-wrap:wrap}
-.fotos img{height:110px;border-radius:var(--radius-2,8px);border:0;box-shadow:var(--shadow-2);transition:transform .25s var(--ease-spring,cubic-bezier(.34,1.56,.64,1))}
-.fotos img:hover{transform:scale(1.03)}
-.m{font-size:10.5px;color:#9aa1ab;margin-top:4px;letter-spacing:.3px}
-.est{font-size:9px;letter-spacing:1px;justify-self:end;padding:2px 8px;border-radius:2px;
- border:1px solid;white-space:nowrap}
-.s-nova{color:#1d5c9e;border-color:#7fb3de}
-.s-pend{color:#8a6d1f;border-color:#d3c07a}
-.s-resolta{color:#2e6b34;background:#e4efe4;border-color:#2e6b34;font-weight:600}
-.flash{animation:f .9s}
-@keyframes f{0%{background:#fff3b0}100%{background:#fff}}
-.bloc{max-width:1080px;margin:0 auto 26px;padding:14px 20px 16px;background:#fffdf7;border:1px solid #e9e9e5;border-radius:var(--radius-2,10px);box-shadow:var(--shadow-1)}
-.bh{font-size:10px;letter-spacing:1.2px;color:#1d5c9e;font-weight:600;margin-bottom:8px}
-.btx{font-size:13px;line-height:1.55;color:#4d555f}
-.ple-row{display:flex;gap:14px;padding:10px 2px;border-bottom:1px solid #eff0ee;font-size:12.5px;align-items:baseline}
-.ple-d{flex:0 0 150px;font-weight:700;color:#26283a}
-.ple-i{flex:1}
-.ple-r{flex:0 0 220px;color:#6e7684}
-.ple-empty{font-size:12px;color:#6e7684;font-style:italic}
-
-footer{max-width:1080px;margin:0 auto;padding:0 20px 46px;font-size:10px;color:#9aa1ab;
- letter-spacing:.4px}
-@media(max-width:640px){
- .row{grid-template-columns:60px 1fr}
- .r{grid-column:2;justify-self:start;padding-top:6px}
- .escut{display:none}
- .hero h2{font-size:24px}
-}
+.row .ft{display:none;gap:10px;margin-top:10px;flex-wrap:wrap}
+.row.open .ft{display:flex}
+.row .ft img{height:118px;border-radius:10px;box-shadow:var(--shadow-2);
+ transition:transform .25s var(--spring)}
+.row .ft img:hover{transform:scale(1.04)}
+.row .mt{font-size:10px;color:rgba(255,255,255,.7);margin-top:6px;letter-spacing:.4px}
+.row .r{justify-self:end}
+.est{font-size:9px;letter-spacing:1.2px;padding:3px 9px;border-radius:999px;white-space:nowrap;
+ border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14)}
+.est.nova{color:#fff;border-color:rgba(255,255,255,.6)}
+.est.pend{color:#ffe9a8;border-color:rgba(224,181,48,.75);background:rgba(224,181,48,.16)}
+.est.res{color:#04240f;background:#7ed77e;border-color:#7ed77e;font-weight:700}
+.empty{font-size:12.5px;color:rgba(255,255,255,.75);font-style:italic;padding:26px 4px}
+panel,.panel{margin-top:18px;padding:22px 26px;color:#eef2ff}
+.panel h3{margin:0 0 10px;font-size:15px;letter-spacing:1.2px;color:#fff}
+.panel p, .panel li{font-size:14px;line-height:1.65;color:rgba(244,246,255,.94)}
+.ple-row{display:flex;gap:16px;padding:12px 2px;border-top:1px solid rgba(255,255,255,.25);
+ font-size:13px;align-items:baseline;flex-wrap:wrap}
+.ple-d{flex:0 0 auto;font-weight:700;color:#ffe9a8}
+.ple-i{flex:1;min-width:200px}
+.ple-r{color:rgba(255,255,255,.78);font-size:12px}
+.hint{font-size:11px;color:rgba(255,255,255,.6);margin-top:10px}
+footer{max-width:1060px;margin:0 auto;padding:8px 20px 44px;font-size:10px;
+ color:rgba(255,255,255,.55);letter-spacing:.4px;text-align:center}
+.view{display:none} .view.on{display:block}
+@media(max-width:640px){.list .row{grid-template-columns:56px 1fr}.row .r{grid-column:2;
+ justify-self:start}.hero{gap:16px}.hero img{width:104px;height:104px}}
 </style>
 </head>
 <body>
 <header>
- <a class="logo">CUIDEM CARDEDEU <span class="v">· informe ple · 💚</span></a>
- <nav id="tabs"></nav>
-
+ <nav class="tabs glass" id="tabs">
+  <button data-v="inc" class="on">INCIDÈNCIES</button>
+  <button data-v="qui">QUI SOM</button>
+  <button data-v="ple">AL PLE</button>
+  <button data-v="part">COM PARTICIPAR</button>
+ </nav>
 </header>
-<div class="hero">
- <div>
-  <h2>Incidències, arranjaments i resoltes de Cardedeu</h2>
-  <p>Registre veïnal, sense filtre polític. Reporta la teva amb el grup de WhatsApp
-  (amb foto i carrer) i quedarà aquí: nova → resolta. Cada mes, al ple municipal
-  amb totes les proves. La secció verda és la nota de l'ajuntament.</p>
+
+<main>
+ <div class="view on" id="v-inc">
+  <div class="hero">
+   <img src="logo.jpg" alt="Cuidem Cardedeu">
+   <div class="tt">
+    <div class="h1">Cuidem Cardedeu 💚</div>
+    <div class="sub">Registre veïnal de l'estat del poble: neteja, manteniment i arranjaments.
+    Cosa per cosa, amb foto i carrer — i cada mes, al ple municipal.</div>
+   </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="llista"></div>
  </div>
- <img class="escut" src="logo.jpg" alt="Cuidem Cardedeu">
-               
-</div>
-<div class="searchrow" id="cerca"><input id="q" placeholder="»  cerca carrer, parc, paraula o núm. CD…"></div>
-<div id="llista"></div>
-<section class="bloc">
- <div class="bh">QUI SOM</div>
- <div class="btx"><b>Col·lectiu veïnal «Cuidem Cardedeu»</b> — gent del poble, cap partit.
- La idea és senzilla: quan veiem que alguna cosa del poble està bruta o abandonada, la
- documentem amb foto i carrer, la portem al <b>ple municipal</b> cada mes, i aquí en fem
- seguiment públic fins que quede resolta. Per participar-hi: entra al grup de WhatsApp
- <i>Cuidem Cardedeu 💚</i> i envia la teva aportació (foto + carrer + què passa).
- Sense ànim politic: ciutadà.</div>
-</section>
-<section class="bloc">
- <div class="bh">AL PLE MUNICIPAL</div>
- <div class="btx">Cada informe es presenta en un ple. Aquí queda la traçabilitat: què es
- va presentar i què va respondre l'equip de govern.</div>
- <div id="plens"></div>
-</section>
-<footer>CUIDEM CARDEDEU 💚 · registre veïnal · l'informe mensual amb proves es presenta al ple
- · fonts al GitHub (github.com/Pyth0nman/Cuidem-Cardedeu) · web comunitària, sense ànim polític</footer>
+
+ <div class="view" id="v-qui">
+  <div class="panel glass">
+   <h3>QUI SOM</h3>
+   <p><b>Col·lectiu veïnal «Cuidem Cardedeu»</b> — gent del poble, cap partit.
+   Volem un Cardedeu net, ordenat i cuidat, i ho demostrem registrant el que
+   no funciona: cosa per cosa, amb foto i carrer exacte.</p>
+   <p>Per això hem fet aquest registre obert: el que es denuncia aquí arriba al
+   <b>ple municipal cada mes</b>, amb proves, i el seguiment és públic fins que
+   quede resolta. La secció <b>RESOLTES</b> és la nota verda de l'ajuntament.</p>
+   <p class="hint">Sense ànim politic: ciutadà. Tothom hi pot aportar.</p>
+  </div>
+ </div>
+
+ <div class="view" id="v-ple">
+  <div class="panel glass">
+   <h3>AL PLE MUNICIPAL</h3>
+   <p>Cada informe es presenta en un ple. Aquí queda la traçabilitat: què es va
+   presentar i què va respondre l'equip de govern.</p>
+   <div id="plens"></div>
+  </div>
+ </div>
+
+ <div class="view" id="v-part">
+  <div class="panel glass">
+   <h3>COM PARTICIPAR</h3>
+   <p>Hi ha un <b>grup de WhatsApp del col·lectiu</b> on els veïns i veïnes comparteixen les
+   incidències: què passa, on (carrer i número) i foto. No fem l'accés públic per així
+   evitar-hi robots i spam; si hi vols entrar, demana-ho a qualsevol veí que ja hi sigui
+   o escriu-nos pel grup de WhatsApp de Cuidem Cardedeu.</p>
+   <ul>
+    <li>Fes una foto de la incidència</li>
+    <li>Escriu el carrer i número exactes (o parc/cantonada)</li>
+    <li>Diu què passa i quan ho vas veure</li>
+    <li>L'administrador ho revisa i ho publica aquí amb el seu codi</li>
+   </ul>
+   <p class="hint">QUAN RESOLGUEM UNA INCIDÈNCIA, ES MARCARÀ COM A «RESOLTA» I PASSARÀ A LA
+   SECCIÓ VERDA. AIXÍ VEIEM EL QUE ES CUMPLEIX I EL QUE NO.</p>
+  </div>
+ </div>
+</main>
+<footer>CUIDEM CARDEDEU 💚 · registre veïnal · informe mensual al ple · fonts
+ github.com/Pyth0nman/Cuidem-Cardedeu</footer>
 <script>
-var SECS=[["manteniment","MANTENIMENT","#b3362a","02"],
-          ["millores","MILLORES","#1d5c9e","03"],
-          ["per_confirmar","PER CONFIRMAR","#8a6d1f","05"]];
-var FILTRE="tots", Q="", D=[];
+var SECS=[["manteniment","MA · manteniment","#ffd9c9","MA"],
+          ["millores","MI · millores","#cfe0ff","MI"],
+          ["per_confirmar","PC · per confirmar","#ffe9a8","PC"]];
+var VISTA="inc", FILTRE="tots", Q="", D=[];
 
-function estat(e){return e.estat||"nova";}
 function esc(s){var t=s||"";return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-
+function estat(e){return e.estat||"nova";}
 function esResolta(e){return estat(e)==="resolta";}
 
-function counts(){
-  var c={tots:D.length,resoltes:0};
-  D.forEach(function(e){if(esResolta(e))c.resoltes++;});
-  return c;
-}
-function renderTabs(){
-  var c=counts(), h="";
-  var s={manteniment:0,millores:0,per_confirmar:0};
-  D.forEach(function(e){if(!esResolta(e))s[e.seccio]=(s[e.seccio]||0)+1;});
-  h+='<button data-f="tots" class="'+(FILTRE==="tots"?"on":"")+'">TOTES<span class="n">'+c.tots+'</span></button>';
+function renderTabs(){document.querySelectorAll("#tabs button").forEach(function(b){
+  b.classList.toggle("on", b.dataset.v===VISTA);});}
+function renderChips(){
+  var s={manteniment:0,millores:0,per_confirmar:0,reso:0};
+  D.forEach(function(e){if(esResolta(e))s.reso++;else s[e.seccio]=(s[e.seccio]||0)+1;});
+  var h='<button data-f="tots" class="'+(FILTRE==="tots"?"on":"")+'">TOTES<span class="n">'+D.length+'</span></button>';
   SECS.forEach(function(a){
-    h+='<button data-f="'+a[0]+'" class="'+(FILTRE===a[0]?"on":"")+'">'+a[1]
-      +'<span class="n">'+(s[a[0]]||0)+'</span></button>';
+    h+='<button data-f="'+a[0]+'" class="'+(FILTRE===a[0]?"on":"")+'">'
+      +esc(a[1])+'<span class="n">'+(s[a[0]]||0)+'</span></button>';
   });
-  h+='<button data-f="resoltes" class="'+(FILTRE==="resoltes"?"on":"")+'">RESOLTES<span class="n">'+c.resoltes+'</span></button>';
-  document.getElementById("tabs").innerHTML=h;
+  h+='<button data-f="resoltes" class="'+(FILTRE==="resoltes"?"on":"")+'">RESOLTES 💚<span class="n">'+s.reso+'</span></button>';
+  document.getElementById("chips").innerHTML=h;
 }
 function passa(e){
   if(FILTRE==="resoltes")return esResolta(e);
   if(FILTRE==="tots")return true;
   return (!esResolta(e)&&e.seccio===FILTRE);
 }
-function matchQ(e){
-  if(!Q)return true;
-  var t=(e.ubicacio||"")+" "+(e.descripcio||"")+" "+(e.data||"");
-  return t.toLowerCase().indexOf(Q)>=0;
-}
 function render(){
-  renderTabs();
-  document.getElementById('cerca').className='searchrow'+(D.length>=10?' on':'');
-  var rows=D.filter(function(e){return passa(e)&&matchQ(e);});
+  renderChips();
+  D.forEach(function(e,i){e._i=i;});
+  var cnt={manteniment:0,millores:0,per_confirmar:0};
+  var rows=D.filter(function(e){return passa(e);});
   rows.sort(function(a,b){return (esResolta(a)?1:0)-(esResolta(b)?1:0);});
-  var h="", pad=function(n){return ("000"+n).slice(-3);};
+  var h="", conts={};
   rows.forEach(function(e){
-    var i=e._i, sec=esc(e.seccio||"per_confirmar"), col="", sc="";
-    SECS.forEach(function(a){if(a[0]===sec){col=a[2];sc=a[1];}});
-    var st=esResolta(e)?"RESOLTA":(e.seccio==="per_confirmar"?"PER CONFIRMAR":"NOVA");
-    var cls=esResolta(e)?"s-resolta":(e.seccio==="per_confirmar"?"s-pend":"s-nova");
+    var sec=e.seccio||"per_confirmar";
+    var pref={manteniment:"MA",millores:"MI",per_confirmar:"PC"}[sec]||"PC";
+    conts[sec]=(conts[sec]||0)+1;
+    var cod=pref+"-"+(conts[sec] < 10 ? "0"+conts[sec] : conts[sec]);
+    var st=esResolta(e)?"RESOLTA":(sec==="per_confirmar"?"PENDENT":"NOVA");
+    var stc=esResolta(e)?"est res":(sec==="per_confirmar"?"est pend":"est nova");
     var fl=(e.falta||[]).map(function(x){
       return {fotografia:"fotografia",ubicacio:"ubicació exacta",estat:"estat actual"}[x]||x;
     }).join(" · ");
     var meta=[];
-    if(e.seccio==="per_confirmar")meta.push("falta: "+(fl||"fotografia · ubicació · estat"));
+    if(sec==="per_confirmar")meta.push("falta: "+(fl||"fotografia · ubicació · estat"));
     meta.push(esc(e.data||""));
-    var nf=(e.fotos||[]).length;
-    if(nf)meta.push("fotos: "+nf);
+    var nf=(e.fotos||[]).length; if(nf)meta.push("fotos: "+nf);
     var imgs=(e.fotos||[]).map(function(f){return '<img src="fotos/'+f+'">';}).join("");
-    h+='<div class="row" id="CD'+pad(i+1)+'" style="--i:'+((e._i)%12)+'" onclick="toggle(this)">'
-      +'<div class="l"><span class="id">CD-'+pad(i+1)+'</span>'
-      +(sc&&!esResolta(e)?'<span class="tag" style="color:'+col+'">'+sc+'</span>':'')
-      +'</div>'
+    var nomSec="";SECS.forEach(function(a){if(a[0]===sec)nomSec=a[1];});
+    h+='<div class="row" onclick="toggle(this)">'
+      +'<div class="l"><span class="cod">'+cod+'</span><span class="tg">'+nomSec+'</span></div>'
       +'<div class="c"><div class="t">'+esc(e.ubicacio)+'</div>'
       +'<div class="ds">'+esc(e.descripcio)+'</div>'
-      +'<div class="fotos">'+imgs+'</div>'
-      +'<div class="m">'+meta.join(" &nbsp;·&nbsp; ")+'</div></div>'
-      +'<div class="r"><span class="est '+cls+'">'+st+'</span></div>'
+      +'<div class="ft">'+imgs+'</div>'
+      +'<div class="mt">'+meta.join(" &nbsp;·&nbsp; ")+'</div></div>'
+      +'<div class="r"><span class="est '+stc+'">'+st+'</span></div>'
       +'</div>';
   });
   document.getElementById("llista").innerHTML=
     h||'<div class="empty">— res per aquí amb aquest filtre</div>';
 }
-function toggle(rowEl){rowEl.classList.toggle("open");}
+function toggle(r){r.classList.toggle("open");}
 
 document.getElementById("tabs").onclick=function(ev){
-  var b=ev.target.closest("button");
-  if(b&&b.dataset.f){FILTRE=b.dataset.f;render();}
+  var b=ev.target.closest("button");if(!b)return;VISTA=b.dataset.v;renderTabs();
+  document.querySelectorAll(".view").forEach(function(v){
+    v.classList.toggle("on", v.id==="v-"+VISTA);});
 };
-document.getElementById("q").oninput=function(ev){Q=ev.target.value.toLowerCase();render();};
-fetch("plens.json").then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(P){var el=document.getElementById("plens");el.innerHTML=(P&&P.length)?P.map(function(x){return "<div class=ple-row><div class=ple-d>"+esc(x.quan||"")+"</div>"+"<div class=ple-i>"+esc(x.informe||"")+"</div>"+(x.resposta?"<div class=ple-r>resposta: "+esc(x.resposta)+"</div>":"<div class=ple-r>— sense resposta registrada</div>")+"</div>";}).join(""):"<div class=ple-empty>— encara no hi ha cap informe presentat; el proper ple serà el primer.</div>";})
+document.getElementById("chips").onclick=function(ev){
+  var b=ev.target.closest("button");if(!b)return;FILTRE=b.dataset.f;render();
+};
+fetch("plens.json").then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+.then(function(P){
+  var el=document.getElementById("plens");
+  el.innerHTML=(P&&P.length)?P.map(function(x){
+    return '<div class="ple-row"><div class="ple-d">'+esc(x.quan||"")+'</div>'
+      +'<div class="ple-i">'+esc(x.informe||"")+'</div>'
+      +(x.resposta?'<div class="ple-r">resposta: '+esc(x.resposta)+'</div>'
+        :'<div class="ple-r">— sense resposta registrada</div>')+'</div>';
+  }).join(""):'<p class="hint">— encara no hi ha cap informe presentat.</p>';
+});
 fetch("incidencies.json").then(function(r){return r.json();}).then(function(d){
-  D=d;
-  D.forEach(function(e,i){e._i=i;});
-  render();
+  D=d;render();
 });
 </script>
 </body>
